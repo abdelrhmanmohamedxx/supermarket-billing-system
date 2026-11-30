@@ -232,8 +232,10 @@ TOTAL:                            222.30 EGP
 ## Testing
 
 ```bash
-# Maven
-mvn test
+# Maven (on Linux without a display, prefix with: xvfb-run -a)
+mvn clean test
+mvn clean verify            # tests + builds target/supermarket-billing-system-1.0.0.jar
+java -jar target/supermarket-billing-system-1.0.0.jar
 
 # Or plain JDK + JUnit 4 (junit-4.13.2.jar and hamcrest-core-1.3.jar)
 javac -d out src/main/java/supermarket/*.java
@@ -254,7 +256,8 @@ java -cp out:out-test:junit-4.13.2.jar:hamcrest-core-1.3.jar org.junit.runner.JU
 
 - **Headless run:** 23 unit tests executed; the 3 GUI tests were skipped automatically.
 - **Virtual display (Xvfb):** all 26 tests executed, including the 3 GUI tests against the real Swing window.
-- **Not tested:** the Maven build (`mvn test`), since dependencies could not be downloaded in that environment; and manual interaction on Windows or macOS. Dialogs are captured by the GUI tests rather than displayed.
+- **Maven (GitHub Actions, JDK 17 Temurin, Ubuntu, Xvfb):** the [Maven build workflow](.github/workflows/maven.yml) runs `mvn clean test` and `mvn clean verify`. Both report `Tests run: 26, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`, and `target/supermarket-billing-system-1.0.0.jar` is built. `java -jar` on that JAR keeps the application running until the 10-second check stops it, with no startup errors.
+- **Not tested:** manual interaction on Windows or macOS. Dialogs are captured by the GUI tests rather than displayed.
 
 ## Limitations
 
