@@ -1,0 +1,37 @@
+name: Maven build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: mvn clean test (GUI tests on a virtual display)
+        run: xvfb-run -a mvn -B clean test
+
+      - name: mvn clean verify
+        run: xvfb-run -a mvn -B clean verify
+
+      - name: Check the executable JAR exists
+        run: test -f target/supermarket-billing-system-1.0.0.jar
+
+      - name: Launch the application (must still be running after 10 s)
+        run: |
+          set +e
+          timeout 10 xvfb-run -a java -jar target/supermarket-billing-system-1.0.0.jar
+          code=$?
+          echo "exit code: $code"
+          test "$code" -eq 124
