@@ -8,11 +8,9 @@ A Java Swing desktop application for supermarket checkout. It lets a cashier sea
 ![Build](https://img.shields.io/badge/build-javac%20%7C%20Maven-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<!-- Screenshot (docs/screenshot.png) to be added:
 ![Supermarket Billing System after a checkout](docs/screenshot.png)
 
 *Screenshot of the running application on a virtual display, taken after searching for "chee", adding 3 × Cheese and 2 × Milk, and checking out. The window was enlarged from its default 750 × 450 to show more of the receipt.*
--->
 
 ---
 
